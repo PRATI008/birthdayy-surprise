@@ -151,10 +151,8 @@ function LuxuryMidnightSplash({ onEnter }) {
   const seconds = Math.floor((remaining % 60000) / 1000);
 
   useEffect(() => {
-    const birthdayTarget = getNextBirthdayMidnight(now);
-    const birthdayRemaining = birthdayTarget.getTime() - now.getTime();
-    if (birthdayRemaining <= 100) triggerCelebration();
-  }, [now, triggerCelebration]);
+    if (remaining <= 100) triggerCelebration();
+  }, [now, remaining, triggerCelebration]);
 
   const millis = now.getMilliseconds();
   const secondsAngle = (now.getSeconds() + millis / 1000) * 6;
