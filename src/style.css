@@ -843,3 +843,158 @@ body {
     height: 72px;
   }
 }
+
+/* Final midnight splash layout overrides */
+.luxury-splash {
+  display: block;
+}
+.luxury-splash .luxury-clock-shell {
+  top: 46%;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  transform: none;
+}
+.luxury-splash .clock-header {
+  top: 28px;
+}
+.luxury-splash .midnight-countdown {
+  bottom: 64px;
+  z-index: 6;
+}
+.luxury-splash .splash-controls {
+  bottom: 14px;
+  z-index: 7;
+}
+.luxury-splash .luxury-vignette,
+.luxury-splash .splash-stars {
+  position: absolute;
+  inset: 0;
+}
+.countdown-values.countdown-single {
+  grid-template-columns: 1fr;
+  width: 160px;
+  min-height: 82px;
+  margin: 0 auto;
+}
+.countdown-values.countdown-single strong {
+  font-size: clamp(38px, 7vw, 54px);
+}
+
+@media (max-height: 650px) {
+  .luxury-splash .luxury-clock-shell {
+    width: clamp(210px, 48vh, 300px);
+    top: 43%;
+  }
+  .luxury-splash .clock-pendulum {
+    display: none;
+  }
+  .luxury-splash .clock-header {
+    top: 12px;
+  }
+  .luxury-splash .midnight-countdown {
+    bottom: 50px;
+  }
+  .luxury-splash .countdown-values {
+    min-height: 58px;
+  }
+  .luxury-splash .splash-controls {
+    bottom: 6px;
+  }
+}
+@media (max-width: 520px) {
+  .luxury-splash .luxury-clock-shell {
+    width: min(68vw, 275px);
+    top: 43%;
+  }
+  .luxury-splash .clock-header {
+    top: 20px;
+  }
+  .luxury-splash .clock-header strong {
+    font-size: 17px;
+  }
+  .luxury-splash .midnight-countdown {
+    bottom: 58px;
+  }
+  .luxury-splash .countdown-values {
+    min-height: 68px;
+  }
+  .luxury-splash .splash-controls {
+    bottom: 10px;
+  }
+}
+
+/* Refined luxury clock face */
+.luxury-splash .luxury-clock-shell {
+  top: 50%;
+  margin-top: -215px;
+  width: clamp(300px, 42vh, 430px);
+  aspect-ratio: 1;
+  filter: drop-shadow(0 32px 52px rgba(0,0,0,.72));
+}
+.luxury-splash .luxury-clock {
+  border-radius: 50%;
+  border: 1px solid rgba(255, 232, 166, .2);
+  box-shadow:
+    inset 0 0 28px rgba(255, 244, 193, .13),
+    0 0 55px rgba(208, 160, 66, .12);
+}
+.luxury-splash .clock-crown {
+  top: -34px;
+  width: 76px;
+  height: 52px;
+  border-radius: 50% 50% 12px 12px;
+}
+.luxury-splash .clock-pendulum {
+  bottom: -72px;
+  height: 82px;
+  border-color: rgba(210, 174, 98, .78);
+}
+.luxury-splash .clock-pendulum i {
+  width: 46px;
+  height: 46px;
+}
+.luxury-splash .clock-header {
+  z-index: 8;
+}
+.luxury-splash .midnight-countdown {
+  bottom: 56px;
+}
+.luxury-splash .countdown-values.countdown-single {
+  width: 150px;
+  min-height: 72px;
+  border-radius: 15px;
+  background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(8,5,12,.42));
+}
+.luxury-splash .countdown-values.countdown-single strong {
+  text-shadow: 0 0 22px rgba(255, 215, 117, .58);
+}
+
+@media (max-width: 520px) {
+  .luxury-splash .luxury-clock-shell {
+    width: min(68vw, 265px);
+    top: 50%;
+    margin-top: -132px;
+  }
+  .luxury-splash .clock-pendulum {
+    bottom: -48px;
+    width: 38px;
+    height: 54px;
+  }
+  .luxury-splash .clock-pendulum i {
+    width: 34px;
+    height: 34px;
+  }
+  .luxury-splash .clock-crown {
+    top: -24px;
+    width: 58px;
+    height: 40px;
+  }
+  .luxury-splash .midnight-countdown {
+    bottom: 54px;
+  }
+  .luxury-splash .countdown-values.countdown-single {
+    width: 132px;
+    min-height: 64px;
+  }
+}

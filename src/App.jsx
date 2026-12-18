@@ -14,20 +14,7 @@ const wishes = [
   "Aap hamesha aise hi khush rahiye, muskurate rahiye aur sabka dil jeette rahiye."
 ];
 
-const romanNumerals = [
-  ["XII", 50, 23],
-  ["I", 79, 30],
-  ["II", 96, 48],
-  ["III", 104, 53],
-  ["IV", 96, 78],
-  ["V", 79, 96],
-  ["VI", 50, 104],
-  ["VII", 22, 96],
-  ["VIII", 4, 78],
-  ["IX", -3, 53],
-  ["X", 4, 30],
-  ["XI", 22, 12],
-];
+const romanNumerals = ["XII", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI"];
 
 function getNextBirthdayMidnight(now) {
   const year = now.getFullYear();
@@ -42,6 +29,7 @@ function getNextLocalMidnight(now) {
 
 function LuxuryMidnightSplash({ onEnter }) {
   const [now, setNow] = useState(() => new Date());
+  const [countdownSeconds, setCountdownSeconds] = useState(60);
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [celebrating, setCelebrating] = useState(false);
   const [stageReady, setStageReady] = useState(false);
@@ -120,6 +108,17 @@ function LuxuryMidnightSplash({ onEnter }) {
   }, []);
 
   useEffect(() => {
+    const countdownInterval = window.setInterval(() => {
+      setCountdownSeconds(current => Math.max(0, current - 1));
+    }, 1000);
+    return () => window.clearInterval(countdownInterval);
+  }, []);
+
+  useEffect(() => {
+    if (countdownSeconds === 0) triggerCelebration();
+  }, [countdownSeconds, triggerCelebration]);
+
+  useEffect(() => {
     const second = now.getSeconds();
     if (second !== lastTickSecondRef.current) {
       lastTickSecondRef.current = second;
@@ -143,16 +142,7 @@ function LuxuryMidnightSplash({ onEnter }) {
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   };
 
-  const countdownTarget = getNextLocalMidnight(now);
-  const remaining = Math.max(0, countdownTarget.getTime() - now.getTime());
-  const isBirthday = now.getMonth() === 11 && now.getDate() === 18;
-  const hours = Math.floor(remaining / 3600000);
-  const minutes = Math.floor((remaining % 3600000) / 60000);
-  const seconds = Math.floor((remaining % 60000) / 1000);
-
-  useEffect(() => {
-    if (remaining <= 100) triggerCelebration();
-  }, [now, remaining, triggerCelebration]);
+  const seconds = countdownSeconds;
 
   const millis = now.getMilliseconds();
   const secondsAngle = (now.getSeconds() + millis / 1000) * 6;
@@ -232,9 +222,15 @@ function LuxuryMidnightSplash({ onEnter }) {
             const inner = i % 5 === 0 ? 68 : 75;
             return <line key={i} x1={100 + Math.sin(angle) * inner} y1={100 - Math.cos(angle) * inner} x2={100 + Math.sin(angle) * outer} y2={100 - Math.cos(angle) * outer} stroke={i % 5 === 0 ? "#382918" : "#6f5732"} strokeWidth={i % 5 === 0 ? 1.7 : .65} />;
           })}
-          {romanNumerals.map(([label, x, y]) => (
-            <text key={label} x={x + 24} y={y + 50} textAnchor="middle" fill="#3a2814" fontFamily="Georgia, serif" fontSize={label.length > 1 ? 8.5 : 9.5} fontWeight="700">{label}</text>
-          ))}
+          {romanNumerals.map((label, i) => {
+            const angle = i * 30 * Math.PI / 180;
+            const radius = 60;
+            const x = 100 + Math.sin(angle) * radius;
+            const y = 100 - Math.cos(angle) * radius;
+            return (
+              <text key={`roman-${i}-${label}`} x={x} y={y + 3} textAnchor="middle" fill="#382817" fontFamily="Georgia, serif" fontSize={label.length > 1 ? 7.5 : 8.5} fontWeight="700">{label}</text>
+            );
+          })}
           <g className="clock-hands">
             <g transform={`rotate(${hoursAngle} 100 100)`}>
               <line x1="100" y1="112" x2="100" y2="62" stroke="#322313" strokeWidth="7" strokeLinecap="round" />
@@ -256,12 +252,8 @@ function LuxuryMidnightSplash({ onEnter }) {
       </motion.div>
 
       <motion.div className="midnight-countdown" initial={{ y: 18, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: .7 }}>
-        <span className="countdown-label">{isBirthday ? "MIDNIGHT CELEBRATION" : "UNTIL ARJUN BHAIYA'S BIRTHDAY"}</span>
-        <div className="countdown-values" aria-live="polite">
-          <div><strong>{String(hours).padStart(2, "0")}</strong><span>HOURS</span></div>
-          <b>:</b>
-          <div><strong>{String(minutes).padStart(2, "0")}</strong><span>MINUTES</span></div>
-          <b>:</b>
+        <span className="countdown-label">BIRTHDAY COUNTDOWN</span>
+        <div className="countdown-values countdown-single" aria-live="polite">
           <div><strong>{String(seconds).padStart(2, "0")}</strong><span>SECONDS</span></div>
         </div>
       </motion.div>
